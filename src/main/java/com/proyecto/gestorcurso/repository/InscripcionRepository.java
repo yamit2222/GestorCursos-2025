@@ -14,6 +14,6 @@ public interface InscripcionRepository extends JpaRepository<Inscripcion, Long> 
     Optional<Inscripcion> findByUsuarioAndCurso(Usuario usuario, Curso curso);
 
     void deleteByUsuarioAndCurso(Usuario usuario, Curso curso);
-
+//añadir esto despues   void deleteByUsuarioAndCurso(Usuario usuario, Curso curso);
 
 }

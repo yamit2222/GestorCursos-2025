@@ -1,4 +1,5 @@
 package com.proyecto.gestorcurso.config;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -10,29 +11,32 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
+
+    public SecurityConfig() {
+    }
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeHttpRequests(authorizeRequests -> authorizeRequests.anyRequest().authenticated()
-                        .requestMatchers("/css/**", "/js/**", "/registro", "/login").permitAll()
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(("/css/**"), ("/js/**"), ("/registro"),("/"), ("/login")).permitAll()
                         .anyRequest().authenticated()
-                )
-                .formLogin(formLogin -> formLogin
+                )            .formLogin(form -> form
                         .loginPage("/login")
                         .defaultSuccessUrl("/cursos", true)
-                        .failureUrl("/login?error=true")
+                        .failureUrl("/login?error")
                         .permitAll()
-                )
-                .logout(logout -> logout
+                )            .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout=true")
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")
-                        .permitAll()
-                );
+                        .permitAll());
+
         return http.build();
     }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -42,10 +46,4 @@ public class SecurityConfig {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
-
-
-
-
-
-
 }

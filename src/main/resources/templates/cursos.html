@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestorCursos - Cursos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="page-title">
+            <h1>GestorCurso</h1>
+            <div class="underline"></div>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/cursos/nuevo}" class="btn btn-primary">➕ Crear Curso</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div th:if="${mensaje}" class="mensaje-exito" th:text="${mensaje}"></div>
+        <div th:if="${error}" class="mensaje-error" th:text="${error}"></div>
+
+        <table th:if="${not #lists.isEmpty(cursos)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Curso</th>
+                <th>Instructor</th>
+                <th>Ocupación</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="curso : ${cursos}">
+                <td th:text="${curso.id}"></td>
+
+                <td>
+                    <a th:text="${curso.nombre}" th:href="@{/cursos/{id}(id=${curso.id})}"></a>
+                </td>
+
+                <td th:text="${curso.instructor}"></td>
+
+                <td>
+                    <span th:text="${inscritosPorCurso[curso.id] ?: 0}"></span>
+                </td>
+
+                <td style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <form th:action="@{/cursos/{id}/inscribirse(id=${curso.id})}" method="post">
+                        <button type="submit" class="btn btn-success">📝 Inscribirse</button>
+                    </form>
+
+                    <a th:href="@{/cursos/{id}/editar(id=${curso.id})}" class="btn btn-warning">✏️ Editar</a>
+
+                    <form th:action="@{/cursos/{id}/eliminar(id=${curso.id})}" method="post">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('¿Eliminar curso?');">🗑 Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${#lists.isEmpty(cursos)}" class="mensaje-error">
+            <p>No hay cursos disponibles.</p>
+            <a th:href="@{/cursos/nuevo}" class="btn btn-primary">➕ Crear primer curso</a>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

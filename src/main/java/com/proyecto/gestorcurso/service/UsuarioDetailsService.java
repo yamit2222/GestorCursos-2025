@@ -1,4 +1,5 @@
 package com.proyecto.gestorcurso.service;
+
 import com.proyecto.gestorcurso.entity.Usuario;
 import com.proyecto.gestorcurso.repository.UsuarioRepository;
 import org.springframework.security.core.userdetails.*;
@@ -9,6 +10,7 @@ import java.util.Collections;
 
 @Service
 public class UsuarioDetailsService implements UserDetailsService {
+
     private final UsuarioRepository usuarioRepository;
 
     public UsuarioDetailsService(UsuarioRepository repo) {
@@ -22,7 +24,7 @@ public class UsuarioDetailsService implements UserDetailsService {
         return new User(
                 usuario.getUsername(),
                 usuario.getPassword(),
-                Collections.singleton(new SimpleGrantedAuthority("user"))
+                Collections.singleton(new SimpleGrantedAuthority("USER"))
         );
     }
 }

@@ -44,7 +44,7 @@ public class InscripcionService {
         }
 
         if(!tieneCapacidadDisponible(curso)){
-            throw new RuntimeException("El curso ha alzanzado su capacidad máxima");
+            throw new RuntimeException("El curso ha alcanzado su capacidad máxima");
         }
 
         Inscripcion inscripcion = new Inscripcion();

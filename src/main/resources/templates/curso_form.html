@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestorCursos - Formulario</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="page-title">
+            <h1>GestorCurso</h1>
+            <div class="underline"></div>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/cursos}" class="btn btn-secondary">⟵ Volver</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn-logout">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2 class="section-title" th:text="${curso.id != null ? '✏️ Editar Curso' : '➕ Crear Nuevo Curso'}"></h2>
+
+        <form th:action="${curso.id != null ? '/cursos/' + curso.id : '/cursos'}"
+              th:object="${curso}" method="post" class="form-container">
+
+            <div th:if="${#fields.hasErrors('*')}" class="mensaje-error">
+                <strong>Errores encontrados</strong>
+                <ul>
+                    <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+                </ul>
+            </div>
+
+            <div class="form-group">
+                <label for="nombre">Nombre del curso</label>
+                <input type="text" id="nombre" th:field="*{nombre}" placeholder="Ingresa el nombre del curso" required>
+            </div>
+
+            <div class="form-group">
+                <label for="instructor">Instructor</label>
+                <input type="text" id="instructor" th:field="*{instructor}" placeholder="Nombre del instructor" required>
+            </div>
+
+            <div class="form-group">
+                <label for="capacidad">Capacidad</label>
+                <input type="number" id="capacidad" th:field="*{capacidad}" placeholder="Número máximo de estudiantes" min="1" required>
+            </div>
+
+            <div class="form-actions" style="display:flex; gap:12px; margin-top:20px;">
+                <button type="submit" class="btn btn-primary">
+                    💾 <span th:text="${curso.id != null ? 'Actualizar' : 'Crear'}"></span> Curso
+                </button>
+
+                <a th:href="@{/cursos}" class="btn btn-secondary">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

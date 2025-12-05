@@ -1,0 +1,304 @@
+/* -------------------------------------------------------------------
+   RESET & BASE
+------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    color: #1f2937;
+    line-height: 1.6;
+    padding: 25px;
+    animation: fadeInBody 0.6s ease-out;
+}
+
+@keyframes fadeInBody {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* -------------------------------------------------------------------
+   CONTAINER & LAYOUT
+------------------------------------------------------------------- */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    animation: fadeUp 0.5s ease-out;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-actions {
+    display: flex;
+    gap: 14px;
+}
+
+/* Títulos decorativos */
+.page-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.underline {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    border-radius: 3px;
+    margin-top: 6px;
+    animation: grow 0.6s ease;
+}
+
+@keyframes grow {
+    from { width: 0; }
+    to   { width: 60px; }
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    animation: fadeUp 0.5s ease;
+}
+
+/* -------------------------------------------------------------------
+   BOTONES
+------------------------------------------------------------------- */
+.btn, .btn-logout {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #1f2937;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: white;
+}
+
+.btn-logout {
+    background: #6b7280;
+    color: white;
+}
+
+.btn-logout:hover {
+    background: #4b5563;
+    transform: translateY(-2px);
+}
+
+/* -------------------------------------------------------------------
+   TABLAS
+------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+thead {
+    background: #eef2ff;
+}
+
+th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tr {
+    transition: background 0.2s ease;
+}
+
+tr:hover {
+    background: #f1f5ff;
+    transform: scale(1.002);
+}
+
+/* -------------------------------------------------------------------
+   FORMULARIOS
+------------------------------------------------------------------- */
+.form-container {
+    background: #f9fafb;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+    animation: fadeUp 0.5s ease-out;
+}
+
+.form-group label {
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: 0.2s ease;
+    background: #f8fafc;
+}
+
+input:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
+
+/* -------------------------------------------------------------------
+   ALERTAS
+------------------------------------------------------------------- */
+.mensaje-error, .mensaje-exito, .curso-completo {
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.4s ease-out;
+}
+
+.mensaje-error {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.mensaje-exito {
+    background: #d1fae5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.curso-completo {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+/* -------------------------------------------------------------------
+   INFO GRID
+------------------------------------------------------------------- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.info-item {
+    background: #f8faff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: 0.25s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+/* -------------------------------------------------------------------
+   AUTH PAGES
+------------------------------------------------------------------- */
+.auth-box {
+    max-width: 420px;
+    margin: auto;
+    margin-top: 60px;
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    animation: fadeUp 0.5s ease-out;
+}
+
+.auth-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* -------------------------------------------------------------------
+   RESPONSIVE
+------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    table {
+        font-size: 0.9rem;
+    }
+}
